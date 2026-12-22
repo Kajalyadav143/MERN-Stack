@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>App Idea Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Figtree:wght@400;560;650&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="sheet">
+      <header class="mast">
+        <p class="eyebrow">Product sketch</p>
+        <h1>App Idea Generator</h1>
+        <p class="lede">
+          Name a problem, an audience, or a constraint. You get a structured
+          idea: name, audience, features, and how it could make money.
+        </p>
+      </header>
+
+      <form id="idea-form">
+        <label for="prompt">What should this app be about?</label>
+        <textarea
+          id="prompt"
+          name="customPrompt"
+          rows="5"
+          required
+          placeholder="A tool that helps night-shift nurses hand off patients without losing the small details."
+        ></textarea>
+
+        <div class="examples" aria-label="Example prompts">
+          <button type="button" data-prompt="A habit tracker built for night-shift nurses who sleep at odd hours.">
+            Night-shift habits
+          </button>
+          <button type="button" data-prompt="An app that helps roommates plan one shared grocery trip and split the bill fairly.">
+            Roommate groceries
+          </button>
+          <button type="button" data-prompt="A neighborhood tool library where people borrow drills, ladders, and camping gear.">
+            Tool library
+          </button>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="generate">Generate idea</button>
+          <p id="status" role="status" hidden></p>
+        </div>
+      </form>
+
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <section id="result" hidden>
+        <h2>Your idea</h2>
+        <article id="idea"></article>
+      </section>
+    </main>
+    <script src="/script.js"></script>
+  </body>
+</html>

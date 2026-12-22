@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  </head>
+  <body>
+     <div>
+    <h1>Simple If statement</h1>
+    <%if(user.isLoggedIn){ %>
+    <p>Welcome back! You are logged in.</p>
+    <% }else{ %>
+        <p>Sorry ! You are not  logged in.</p>
+    <% } %>
+    </div>
+    <div>
+        <h1>If-Else Statement</h1>
+        <%if(user.isAdmin){ %>
+            <p>Welcome Administrator</p>
+            <%}else {%>
+                <p>Welcome Regular User!</p>
+                <%}%>
+    </div>
+    <div>
+        <h2>Ternary Operator</h2>
+      
+    <p>Status: <%= user.hasItems ? 'You have items' : 'No Items' %></p>
+
+    </div>
+  </body>
+</html>

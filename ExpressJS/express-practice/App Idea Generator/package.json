@@ -1,0 +1,20 @@
+{
+  "name": "app-idea-generator",
+  "version": "1.0.0",
+  "description": "",
+  "main": "sesrver.js",
+  "type": "module",
+  "scripts": {
+    "start": "node sesrver.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.9",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "groq-sdk": "^1.6.0"
+  }
+}

@@ -1,0 +1,46 @@
+<%- include('partials/header', { title: 'Posts', user: user }) %>
+
+<div class="container">
+  <h1 class="text-center my-4">All Posts [ <%= posts.length %> ]</h1>
+
+  <div class="row">
+    <% if (posts.length > 0) { %>
+      <% posts.forEach(post => { %>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 shadow-sm">
+            <% if (post.images && post.images.length > 0) { %>
+              <img
+                src="<%= post.images[0].url %>"
+                class="card-img-top"
+                alt="Post Image"
+                style="height: 250px; object-fit: cover"
+              />
+            <% } %>
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title"><%= post.title %></h5>
+              <p class="card-text">
+                by <%= post.author ? post.author.username : 'Unknown' %>
+                on <%= new Date(post.createdAt).toDateString() %>
+              </p>
+              <a href="/posts/<%= post._id %>" class="btn btn-primary mt-auto align-self-start">
+                Read More
+              </a>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <div class="col-12 text-center">
+        <p class="lead">No posts found.</p>
+        <% if (user) { %>
+          <a href="/posts/add" class="btn btn-primary">
+            <i class="fas fa-plus-circle"></i> Add the first post
+          </a>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

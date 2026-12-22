@@ -1,0 +1,32 @@
+<%- include('partials/header', { title: 'Home', user: user }) %>
+<div class="hero-section text-center d-flex align-items-center justify-content-center">
+  <div class="container" style="position: relative">
+    <h1 class="display-3 font-weight-bold mb-4">Welcome to My Blog</h1>
+    <p class="lead mb-4">A place to share your thoughts and ideas</p>
+
+    <% if (user) { %>
+      <p class="mb-4">
+        Hello,
+        <span class="username font-weight-bold"><%= user.username %></span>!
+        Welcome back!
+      </p>
+      <a class="btn btn-primary btn-lg mr-2" href="/user/profile">
+        <i class="fas fa-user"></i> Go to your profile
+      </a>
+    <% } else { %>
+      <p class="mb-4">
+        Please
+        <a class="btn btn-primary btn-lg mr-2" href="/auth/login">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+        or
+        <a class="btn btn-warning btn-lg ml-2" href="/auth/register">
+          <i class="fas fa-user-plus"></i> Register
+        </a>
+        to continue.
+      </p>
+    <% } %>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

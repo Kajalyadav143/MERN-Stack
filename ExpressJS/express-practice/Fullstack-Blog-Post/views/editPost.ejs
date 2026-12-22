@@ -1,0 +1,81 @@
+<%- include('partials/header', { title: 'Edit Post', user: user }) %>
+
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2">
+      <div class="card">
+
+        <div class="card-header">
+          <h1 class="h2 mb-0">Edit Post</h1>
+        </div>
+
+        <div class="card-body">
+          <form action="/posts/<%= post._id %>?_method=PUT" method="POST" enctype="multipart/form-data">
+
+            <!-- Title -->
+            <div class="mb-3">
+              <label for="title" class="form-label">Title</label>
+              <input
+                type="text"
+                name="title"
+                id="title"
+                class="form-control"
+                value="<%= post.title %>"
+                required
+              />
+            </div>
+
+            <!-- Content -->
+            <div class="mb-3">
+              <label for="content" class="form-label">Content</label>
+              <textarea
+                name="content"
+                id="content"
+                class="form-control"
+                rows="6"
+                required
+              ><%= post.content %></textarea>
+            </div>
+
+            <!-- Upload new images -->
+            <div class="mb-3">
+              <label for="images" class="form-label">Images</label>
+              <input
+                type="file"
+                name="images"
+                id="images"
+                class="form-control"
+                accept="image/*"
+                multiple
+              />
+            </div>
+
+            <!-- Existing images -->
+            <% if (post.images && post.images.length > 0) { %>
+              <div class="mb-4 d-flex flex-wrap gap-2">
+                <% post.images.forEach((image) => { %>
+                  <img
+                    src="<%= image.url %>"
+                    alt="Post image"
+                    class="img-thumbnail"
+                    style="width: 120px; height: 120px; object-fit: cover;"
+                  />
+                <% }) %>
+              </div>
+            <% } %>
+
+            <!-- Actions -->
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i> Update Post
+            </button>
+            <a href="/posts" class="btn btn-outline-secondary">Back</a>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
